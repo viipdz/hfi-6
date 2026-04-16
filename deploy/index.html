@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hamouche Food Industrie — Groupe agroalimentaire algérien, 6 marques premium halal. Découvrez L'HIMA et nos autres marques.">
+    <meta name="theme-color" content="#0d0d0d">
+    <title>HFI — Hamouche Food Industrie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(232,93,4,0.45); }
+            50%       { box-shadow: 0 0 0 12px rgba(232,93,4,0); }
+        }
+
+        body {
+            background: #0d0d0d;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gw-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            max-width: 480px;
+            padding: 22px 32px;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: clamp(16px, 2.2vw, 19px);
+            text-decoration: none;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .gw-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.07);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .gw-btn:hover::after { opacity: 1; }
+        .gw-btn:hover { transform: translateY(-3px); }
+
+        .gw-btn-primary {
+            background: linear-gradient(135deg, #e85d04, #c4380a);
+            color: #fff;
+            animation: pulse-border 2.8s infinite;
+        }
+        .gw-btn-primary:hover {
+            box-shadow: 0 16px 40px rgba(232,93,4,0.5);
+        }
+
+        .gw-btn-gold {
+            background: linear-gradient(135deg, #c4a050, #a8863a);
+            color: #1a0a00;
+        }
+        .gw-btn-gold:hover {
+            box-shadow: 0 16px 40px rgba(196,160,80,0.45);
+        }
+
+        .gw-btn-ghost {
+            background: rgba(255,255,255,0.07);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.18) !important;
+            backdrop-filter: blur(12px);
+        }
+        .gw-btn-ghost:hover {
+            background: rgba(255,255,255,0.13);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        }
+
+        .gw-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .gw-arrow {
+            margin-left: auto;
+            font-size: 20px;
+            opacity: 0.6;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .gw-btn:hover .gw-arrow {
+            transform: translateX(4px);
+            opacity: 1;
+        }
+
+        .container {
+            min-height: 100dvh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 24px 20px;
+        }
+
+        .bg-image {
+            position: fixed;
+            inset: 0;
+            background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663088951548/CJP8rJpgYSwgNn6gRX9hRZ/lhima-b2c-hotdog-asV6UHQcKfaXQLhM5JLvz2.webp');
+            background-size: cover;
+            background-position: center 40%;
+            filter: brightness(0.22) saturate(1.2);
+            z-index: 0;
+        }
+
+        .gradient-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.6) 40%, rgba(13,13,13,0.92) 100%);
+            z-index: 1;
+        }
+
+        .radial-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(232,93,4,0.1) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 24px;
+        }
+
+        .logo-badge span:first-child {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #c4a050;
+            letter-spacing: 1px;
+        }
+
+        .logo-badge span:last-child {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            font-family: Inter, sans-serif;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 5vw, 48px);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: clamp(14px, 2vw, 17px);
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 36px;
+            text-align: center;
+        }
+
+        .divider {
+            width: 48px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c4a050, transparent);
+            margin: 0 auto 32px;
+        }
+
+        .brands-grid {
+            width: 100%;
+            max-width: 560px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .brand-card {
+            background: linear-gradient(135deg, rgba(232,93,4,0.15), rgba(196,160,80,0.1));
+            border: 1px solid rgba(196,160,80,0.35);
+            border-radius: 12px;
+            padding: 16px;
+            text-decoration: none;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .brand-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .brand-card-title .highlight {
+            color: #c4a050;
+        }
+
+        .brand-card-desc {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        .brand-card-cta {
+            font-size: 11px;
+            color: #e85d04;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .brand-inactive {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .brand-inactive:hover {
+            transform: none;
+        }
+
+        .brand-inactive-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .brand-inactive-title span:first-child {
+            font-size: 14px;
+        }
+
+        .brand-inactive-title div {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .brand-inactive-desc {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 4px;
+        }
+
+        .brand-inactive-date {
+            font-size: 10px;
+            color: #c4a050;
+            font-weight: 600;
+        }
+
+        .buttons-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 500;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.2);
+            font-family: Inter, sans-serif;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+            z-index: 50;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        @media (max-width: 600px) {
+            .gw-btn { padding: 18px 22px; }
+            .gw-icon { width: 40px; height: 40px; min-width: 40px; font-size: 20px; }
+        }
+
+        .fade-in {
+            animation: fadeUp 0.65s ease forwards;
+            opacity: 0;
+        }
+
+        [data-delay="0"] { animation-delay: 0ms; }
+        [data-delay="100"] { animation-delay: 100ms; }
+        [data-delay="160"] { animation-delay: 160ms; }
+        [data-delay="200"] { animation-delay: 200ms; }
+        [data-delay="240"] { animation-delay: 240ms; }
+        [data-delay="340"] { animation-delay: 340ms; }
+        [data-delay="440"] { animation-delay: 440ms; }
+    </style>
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="gradient-overlay"></div>
+    <div class="radial-glow"></div>
+
+    <div class="container">
+        <div class="content">
+            <!-- Logo -->
+            <div class="logo-badge fade-in" data-delay="0">
+                <span>HFI</span>
+                <span>Hamouche Food Industrie</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="fade-in" data-delay="100">Hamouche Food Industrie</h1>
+            <p class="subtitle fade-in" data-delay="160">Groupe agroalimentaire algérien — 6 marques premium halal</p>
+
+            <!-- Divider -->
+            <div class="divider fade-in" data-delay="200"></div>
+
+            <!-- Brands Grid -->
+            <div class="brands-grid fade-in" data-delay="240">
+                <!-- L'HIMA Active -->
+                <a href="./lhima/" class="brand-card">
+                    <div class="brand-card-title">L'<span class="highlight">HIMA</span></div>
+                    <div class="brand-card-desc">Charcuterie halal</div>
+                    <div class="brand-card-cta">Voir le site →</div>
+                </a>
+
+                <!-- Other brands (inactive) -->
+                <div class="brand-card brand-inactive">
+                    <div class="brand-inactive-title">
+                        <span>🇩🇿</span>
+                        <div>Le Bon</div>
+                    </div>
+                    <div class="brand-inactive-desc">Snacking halal</div>
+                    <div class="brand-inactive-date">🔜 Lancement 2026</div>
+                </div>
+
+                <div class="brand-card brand-inactive">
+                    <div class="brand-inactive-title">
+                        <span>🇩🇿</span>
+                        <div>Mamiz</div>
+                    </div>
+                    <div class="brand-inactive-desc">Saveurs maison</div>
+                    <div class="brand-inactive-date">🔜 Lancement 2026</div>
+                </div>
+
+                <div class="brand-card brand-inactive">
+                    <div class="brand-inactive-title">
+                        <span>🇩🇿</span>
+                        <div>LA-DHID</div>
+                    </div>
+                    <div class="brand-inactive-desc">Charcuterie premium</div>
+                    <div class="brand-inactive-date">🔜 Lancement 2027</div>
+                </div>
+
+                <div class="brand-card brand-inactive">
+                    <div class="brand-inactive-title">
+                        <span>🇩🇿</span>
+                        <div>Mizane</div>
+                    </div>
+                    <div class="brand-inactive-desc">Qualité équilibrée</div>
+                    <div class="brand-inactive-date">🔜 Lancement 2027</div>
+                </div>
+
+                <div class="brand-card brand-inactive">
+                    <div class="brand-inactive-title">
+                        <span>🇩🇿</span>
+                        <div>Crooc</div>
+                    </div>
+                    <div class="brand-inactive-desc">Street food halal</div>
+                    <div class="brand-inactive-date">🔜 Lancement 2027</div>
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="buttons-section fade-in" data-delay="340">
+                <a href="./lhima/" class="gw-btn gw-btn-primary">
+                    <div class="gw-icon" style="background: rgba(255,255,255,0.15)">🥩</div>
+                    <div style="text-align: left">
+                        <div style="font-size: clamp(15px,2vw,18px); font-weight: 800">Je veux goûter L'HIMA</div>
+                        <div style="font-size: 12px; font-weight: 400; opacity: 0.75; margin-top: 2px">Découvrir les produits · Commander</div>
+                    </div>
+                    <span class="gw-arrow">→</span>
+                </a>
+
+                <a href="./lhima-b2b/" class="gw-btn gw-btn-gold">
+                    <div class="gw-icon" style="background: rgba(0,0,0,0.15)">🏪</div>
+                    <div style="text-align: left">
+                        <div style="font-size: clamp(15px,2vw,18px); font-weight: 800">Trouver en supérette</div>
+                        <div style="font-size: 12px; font-weight: 500; opacity: 0.7; margin-top: 2px">Points de vente · Disponible près de chez vous</div>
+                    </div>
+                    <span class="gw-arrow">→</span>
+                </a>
+
+                <div class="gw-btn gw-btn-ghost" style="opacity: 0.4; cursor: default; pointer-events: none">
+                    <div class="gw-icon" style="background: rgba(255,255,255,0.08)">✨</div>
+                    <div style="text-align: left">
+                        <div style="font-size: clamp(14px,1.8vw,16px); font-weight: 700">Studio HFI</div>
+                        <div style="font-size: 12px; font-weight: 400; opacity: 0.6; margin-top: 2px">Bientôt disponible</div>
+                    </div>
+                    <span class="gw-arrow" style="opacity:0.3">→</span>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges fade-in" data-delay="440">
+                <div class="trust-badge">
+                    <span>☪</span>
+                    <span>100% Halal</span>
+                </div>
+                <div class="trust-badge">
+                    <span>🇩🇿</span>
+                    <span>Fabriqué en Algérie</span>
+                </div>
+                <div class="trust-badge">
+                    <span>🌿</span>
+                    <span>Sans conservateurs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 Hamouche Food Industrie — Tous droits réservés
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/213770902124?text=Bonjour%2C%20je%20souhaite%20commander%20L'HIMA" target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Contacter sur WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+</body>
+</html>

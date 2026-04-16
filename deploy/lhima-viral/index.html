@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'HIMA 🔥 - Viral &amp; Trendy</title>
+    <meta name="description" content="L'HIMA 🔥 La charcuterie halal qui fait le buzz en Algérie. 100% halal, fabriqué en Algérie.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @keyframes glitch { 0%, 100% { transform: translate(0); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(2px, -2px); } 60% { transform: translate(-1px, 1px); } 80% { transform: translate(1px, -1px); } }
+        @keyframes flashIn { 0% { opacity: 0; transform: scale(1.3); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes slideUp { 0% { opacity: 0; transform: translateY(60px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes fireShake { 0%, 100% { transform: rotate(-1deg) scale(1); } 50% { transform: rotate(1deg) scale(1.02); } }
+        @keyframes neonPulse { 0%, 100% { text-shadow: 0 0 10px #ff4500, 0 0 20px #ff4500, 0 0 40px #ff4500; } 50% { text-shadow: 0 0 20px #ff6a00, 0 0 40px #ff6a00, 0 0 80px #ff6a00; } }
+        @keyframes floatUp { 0%,100% { opacity: 0.6; transform: translateY(0) scale(1); } 50% { opacity: 0.8; transform: translateY(-30px) scale(1.1); } }
+        @keyframes scanLine { 0% { top: 0; } 100% { top: 100%; } }
+
+        body {
+            background: #0a0a0a;
+            color: #fff;
+            font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .neon-pulse { animation: neonPulse 2s ease-in-out infinite; }
+        .fire-shake { animation: fireShake 2s ease-in-out infinite; }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff4500;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .top-bar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-bar-logo span:first-child {
+            font-size: 24px;
+            font-family: 'Bebas Neue', sans-serif;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .top-bar-logo span:nth-child(2) {
+            color: #ff4500;
+        }
+
+        .top-bar-logo span:last-child {
+            background: #ff4500;
+            color: #fff;
+            font-size: 10px;
+            font-family: Inter, sans-serif;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .wa-btn {
+            background: #25D366;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: Inter, sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663088951548/CJP8rJpgYSwgNn6gRX9hRZ/lhima-viral-hero-mDnkPtuPSkw4MuFQpoGqF4.webp');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.35);
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.1) 50%, rgba(10,10,10,0.9) 100%);
+        }
+
+        .floating-emojis {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: clamp(24px, 4vw, 64px);
+            opacity: 0.6;
+            animation: floatUp 3s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ff4500, #ff6a00);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: Inter, sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', 'Impact', sans-serif;
+            font-size: clamp(52px, 12vw, 130px);
+            line-height: 0.9;
+            color: #fff;
+            margin: 0 0 8px;
+            letter-spacing: 4px;
+            animation: slideUp 0.7s ease 0.2s both;
+        }
+
+        .hero-title-accent {
+            font-family: 'Bebas Neue', 'Impact', sans-serif;
+            font-size: clamp(52px, 12vw, 130px);
+            line-height: 0.9;
+            color: #ff4500;
+            margin: 0 0 8px;
+            letter-spacing: 4px;
+            animation: slideUp 0.7s ease 0.2s both;
+        }
+
+        .hero-title-main {
+            font-family: 'Bebas Neue', 'Impact', sans-serif;
+            font-size: clamp(70px, 16vw, 180px);
+            line-height: 0.85;
+            color: #fff;
+            margin: 0 0 20px;
+            letter-spacing: 6px;
+            -webkit-text-stroke: 2px #ff4500;
+            animation: slideUp 0.7s ease 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-family: Inter, sans-serif;
+            font-size: clamp(18px, 4vw, 28px);
+            color: #ffcc00;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: slideUp 0.7s ease 0.4s both;
+        }
+
+        .hero-description {
+            font-family: Inter, sans-serif;
+            font-size: clamp(14px, 3vw, 18px);
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+            animation: slideUp 0.7s ease 0.4s both;
+        }
+
+        .hero-ctas {
+            animation: slideUp 0.7s ease 0.6s both;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            position: relative;
+            overflow: hidden;
+            background: #25D366;
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-family: Inter, sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+            border: 3px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255,255,255,0.3);
+            transform: skewX(-20deg);
+            transition: left 0.4s ease;
+        }
+
+        .cta-btn:hover::after {
+            left: 120%;
+        }
+
+        .cta-btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-family: Inter, sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.7;
+        }
+
+        .scroll-text {
+            font-family: Inter, sans-serif;
+            font-size: 12px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .scroll-line {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ff4500, transparent);
+            animation: scanLine 1.5s ease-in-out infinite;
+        }
+
+        .ticker {
+            background: #ff4500;
+            padding: 14px 0;
+            overflow: hidden;
+            border-top: 3px solid #ffcc00;
+            border-bottom: 3px solid #ffcc00;
+        }
+
+        .ticker-track {
+            display: inline-flex;
+            gap: 60px;
+            animation: ticker 30s linear infinite;
+        }
+
+        .ticker-item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            color: #fff;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-dark { background: #0a0a0a; }
+        .section-darker { background: #080808; }
+
+        .container-max {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 8vw, 90px);
+            color: #fff;
+            letter-spacing: 4px;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .h2-accent {
+            color: #ff4500;
+            -webkit-text-stroke: 1px #ff6a00;
+        }
+
+        .animated-section {
+            opacity: 0;
+            transform: translateY(40px) scale(0.97);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animated-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .hook-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hook-description {
+            font-family: Inter, sans-serif;
+            font-size: clamp(16px, 3vw, 22px);
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hook-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .viral-card {
+            background: rgba(255,255,255,0.04);
+            border: 2px solid;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .viral-card:hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+
+        .viral-card-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .viral-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+
+        .viral-card-content {
+            padding: 24px;
+        }
+
+        .viral-card-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .viral-card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .viral-card-desc {
+            font-family: Inter, sans-serif;
+            font-size: 15px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .stats-section {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #1a0500, #0a0a0a);
+            border-top: 1px solid rgba(255,69,0,0.3);
+            border-bottom: 1px solid rgba(255,69,0,0.3);
+        }
+
+        .stats-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 6vw, 64px);
+            color: #ff4500;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-family: Inter, sans-serif;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .youth-section {
+            padding: 80px 20px;
+            background: #0d0d0d;
+        }
+
+        .youth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .youth-image {
+            position: relative;
+        }
+
+        .youth-image img {
+            width: 100%;
+            border-radius: 20px;
+            border: 3px solid #ff4500;
+            box-shadow: 0 0 40px rgba(255,69,0,0.3);
+        }
+
+        .trending-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #ff4500;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: Inter, sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .youth-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .youth-label {
+            background: #ff4500;
+            color: #fff;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-family: Inter, sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .youth-description {
+            font-family: Inter, sans-serif;
+            font-size: 17px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .hashtag {
+            background: rgba(255,69,0,0.15);
+            border: 1px solid rgba(255,69,0,0.4);
+            color: #ff6a00;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-family: Inter, sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .testimonials-section {
+            padding: 80px 20px;
+            background: #080808;
+        }
+
+        .testimonials-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .scan-gagne-card {
+            background: rgba(255,69,0,0.08);
+            border: 1px solid rgba(255,69,0,0.3);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .scan-gagne-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .scan-gagne-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: #ff4500;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .where-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a0500, #0a0a0a);
+        }
+
+        .where-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .where-emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .location-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .location-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,69,0,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .location-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .location-text {
+            font-family: Inter, sans-serif;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 600;
+        }
+
+        .final-cta {
+            padding: 100px 20px;
+            background: #0a0a0a;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,69,0,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .final-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: fireShake 2s ease-in-out infinite;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(48px, 10vw, 120px);
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .final-p {
+            font-family: Inter, sans-serif;
+            font-size: clamp(16px, 3vw, 22px);
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background: #050505;
+            border-top: 1px solid rgba(255,69,0,0.2);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            color: #fff;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand span {
+            color: #ff4500;
+        }
+
+        .footer-desc {
+            font-family: Inter, sans-serif;
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            font-family: Inter, sans-serif;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            padding: 6px 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .footer-social:hover {
+            color: #ff4500;
+        }
+
+        .footer-copy {
+            font-family: Inter, sans-serif;
+            font-size: 12px;
+            color: rgba(255,255,255,0.2);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+            z-index: 50;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        @media (max-width: 768px) {
+            .youth-grid { grid-template-columns: 1fr; }
+            .location-items { grid-template-columns: 1fr; }
+            .hook-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-logo">
+            <span>L'<span class="top-bar-logo" style="margin: 0; gap: 0; color: #ff4500;">HIMA</span></span>
+            <span>🔥 Viral</span>
+        </div>
+        <a href="https://wa.me/213770902124?text=Bonjour%2C%20je%20souhaite%20commander%20L'HIMA" target="_blank" rel="noopener noreferrer" class="wa-btn">
+            <span>💬</span> Commander
+        </a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-gradient"></div>
+
+        <div class="floating-emojis" id="floating-emojis"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">🔥 TRENDING EN ALGÉRIE</div>
+
+            <h1 class="hero-title">TOUT LE MONDE</h1>
+            <h1 class="hero-title-accent neon-pulse">PARLE DE</h1>
+            <h1 class="hero-title-main">L'HIMA 🔥</h1>
+
+            <p class="hero-subtitle">La charcuterie halal qui fait le buzz</p>
+            <p class="hero-description">100% Halal · Fabriqué en Algérie · Disponible en supérette</p>
+
+            <div class="hero-ctas">
+                <a href="https://wa.me/213770902124?text=Bonjour%2C%20je%20souhaite%20commander%20L'HIMA" target="_blank" rel="noopener noreferrer" class="cta-btn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    📲 Commander Maintenant
+                </a>
+                <button class="cta-btn-secondary" onclick="if (navigator.share) navigator.share({ title: 'L\'HIMA 🔥 La charcuterie halal qui buzze', text: 'Tu n\'as jamais goûté ça ! L\'HIMA, la nouvelle génération de charcuterie halal 🤤', url: window.location.href }); else { navigator.clipboard.writeText(window.location.href); alert('Lien copié !'); }">
+                    📲 Partager
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <div class="ticker">
+        <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
+    <section class="section section-dark">
+        <div class="container-max">
+            <div class="hook-section animated-section">
+                <h2>TU N'AS JAMAIS <span class="h2-accent">GOÛTÉ ÇA</span></h2>
+                <p class="hook-description">L'HIMA réinvente la charcuterie halal. Plus de goût, plus de qualité, plus de plaisir.</p>
+            </div>
+
+            <div class="hook-cards">
+                <div class="animated-section">
+                    <div class="viral-card" style="border-color: #ff4500;">
+                        <div class="viral-card-img">
+                            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663088951548/CJP8rJpgYSwgNn6gRX9hRZ/lhima-viral-hotdog-YQFCPqRmUEVbcNtMsBdzTa.webp" alt="Hot Dog" />
+                        </div>
+                        <div class="viral-card-content">
+                            <div class="viral-card-icon">🌭</div>
+                            <h3 class="viral-card-title" style="color: #ff4500;">Le Hot Dog Qui Rend Accro</h3>
+                            <p class="viral-card-desc">Une seule bouchée et tu reviens. Chaque jour. C'est scientifiquement prouvé (par nos clients).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animated-section" style="animation-delay: 150ms;">
+                    <div class="viral-card" style="border-color: #ffcc00;">
+                        <div class="viral-card-content">
+                            <div class="viral-card-icon">🤤</div>
+                            <h3 class="viral-card-title" style="color: #ffcc00;">La Roulade Qui Fait Craquer</h3>
+                            <p class="viral-card-desc">Aux herbes fraîches, fondante, parfaite. Tes amis vont te demander où tu l'as trouvée.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animated-section" style="animation-delay: 300ms;">
+                    <div class="viral-card" style="border-color: #ff6a00;">
+                        <div class="viral-card-content">
+                            <div class="viral-card-icon">💥</div>
+                            <h3 class="viral-card-title" style="color: #ff6a00;">Le Jambon Qui Change Tout</h3>
+                            <p class="viral-card-desc">Finesse, saveur, halal certifié. La différence se sent dès la première tranche.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="animated-section">
+                <div class="stat-item">❤️</div>
+                <div class="stat-value">Des milliers de</div>
+                <div class="stat-label">Fans L'HIMA</div>
+            </div>
+            <div class="animated-section" style="animation-delay: 100ms;">
+                <div class="stat-item">🗺️</div>
+                <div class="stat-value">5</div>
+                <div class="stat-label">Wilayas En distribution</div>
+            </div>
+            <div class="animated-section" style="animation-delay: 200ms;">
+                <div class="stat-item">✅</div>
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Halal certifié</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="youth-section">
+        <div class="container-max">
+            <div class="youth-grid">
+                <div class="animated-section">
+                    <div class="youth-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663088951548/CJP8rJpgYSwgNn6gRX9hRZ/lhima-viral-youth-D7fSgTMcauM4phSNvEeQsh.webp" alt="Jeunes algériens avec L'HIMA" />
+                        <div class="trending-badge">🔥 Trending</div>
+                    </div>
+                </div>
+
+                <div class="animated-section" style="animation-delay: 200ms;">
+                    <div class="youth-label">Street Food · Partage · Plaisir</div>
+                    <h2>C'EST LA <span style="color: #ff4500;">TENDANCE</span> QUE TU NE PEUX PAS RATER</h2>
+                    <p class="youth-description">Tes amis en parlent. Ta famille en veut. Les supérettes en commandent. L'HIMA est partout — et si t'en as pas encore goûté, t'es en retard.</p>
+
+                    <div class="hashtags">
+                        <span class="hashtag">#LHIMA</span>
+                        <span class="hashtag">#HalalFood</span>
+                        <span class="hashtag">#StreetFoodDZ</span>
+                        <span class="hashtag">#CharcuterieHalal</span>
+                        <span class="hashtag">#MadeInAlgeria</span>
+                        <span class="hashtag">#FoodTikTok</span>
+                    </div>
+
+                    <a href="https://wa.me/213770902124?text=Bonjour%2C%20je%20souhaite%20commander%20L'HIMA" target="_blank" rel="noopener noreferrer" class="cta-btn" style="background: linear-gradient(135deg, #ff4500, #ff6a00); box-shadow: 0 0 20px rgba(255,69,0,0.4); display: inline-block;">
+                        🤤 Je veux goûter L'HIMA
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container-max">
+            <div class="testimonials-title animated-section">
+                <h2>ILS EN SONT <span style="color: #ff4500;">ACCROS</span></h2>
+                <p style="font-family: Inter, sans-serif; font-size: 16px; color: rgba(255,255,255,0.5);">Des milliers d'Algériens ont déjà craqué</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div class="animated-section">
+                    <div class="scan-gagne-card">
+                        <div class="scan-gagne-icon">🤝</div>
+                        <h3 class="scan-gagne-title">SCANE &amp; GAGNE</h3>
+                        <p style="font-family: Inter, sans-serif; font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.6;">
+                            Achetez L'HIMA, scannez le QR code sur l'emballage et tentez de gagner des cadeaux et des réductions exclusives !
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="where-section">
+        <div class="where-content">
+            <div class="animated-section">
+                <div class="where-emoji">🛒</div>
+                <h2>DISPONIBLE DANS TA <span style="color: #ff4500;">SUPÉRETTE</span></h2>
+                <p style="font-family: Inter, sans-serif; font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 40px; line-height: 1.6;">
+                    Ton épicier ne vend pas encore L'HIMA ?<br />
+                    <strong style="color: #ffcc00;">Montre-lui cette page. Il va commander.</strong>
+                </p>
+
+                <div class="location-items">
+                    <div class="location-item animated-section">
+                        <div class="location-icon">🏪</div>
+                        <div class="location-text">Épiceries &amp; supérettes</div>
+                    </div>
+                    <div class="location-item animated-section" style="animation-delay: 80ms;">
+                        <div class="location-icon">🏬</div>
+                        <div class="location-text">Supermarchés</div>
+                    </div>
+                    <div class="location-item animated-section" style="animation-delay: 160ms;">
+                        <div class="location-icon">🚚</div>
+                        <div class="location-text">Livraison à domicile</div>
+                    </div>
+                    <div class="location-item animated-section" style="animation-delay: 240ms;">
+                        <div class="location-icon">📱</div>
+                        <div class="location-text">Commande WhatsApp</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="final-glow"></div>
+        <div class="final-content animated-section">
+            <div class="final-icon">🔥</div>
+            <h2>TESTE L'HIMA<br /><span style="color: #ff4500;">AUJOURD'HUI</span></h2>
+            <p class="final-p">
+                Rejoins les milliers d'Algériens qui ont déjà craqué.<br />
+                <strong style="color: #ffcc00;">Tu ne le regretteras pas.</strong>
+            </p>
+
+            <div class="final-buttons">
+                <a href="https://wa.me/213770902124?text=Bonjour%2C%20je%20souhaite%20commander%20L'HIMA" target="_blank" rel="noopener noreferrer" class="cta-btn" style="background: linear-gradient(135deg, #ff4500, #ff6a00); box-shadow: 0 0 40px rgba(255,69,0,0.6);">
+                    <span>💬</span> Commander sur WhatsApp
+                </a>
+                <a href="../lhima-b2b/" style="background: transparent; color: #fff; padding: 22px 50px; border-radius: 14px; font-family: Inter, sans-serif; font-weight: 900; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; border: 2px solid rgba(255,255,255,0.3); display: inline-flex; align-items: center; gap: 10px;">
+                    <span>🏢</span> Trouver en Supérette
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-brand">L'<span>HIMA</span></div>
+        <p class="footer-desc">La nouvelle génération de charcuterie halal · 100% Algérien · 100% Halal</p>
+        <div class="footer-socials">
+            <a href="https://www.tiktok.com/@lhima.charcuterie?_r=1&_t=ZS-95SIh1Uq80I" target="_blank" rel="noopener noreferrer" class="footer-social">TikTok</a>
+            <a href="https://www.instagram.com/lhima.charcuterie?igsh=MWp5ZTFnbTl2cTRhMQ==" target="_blank" rel="noopener noreferrer" class="footer-social">Instagram</a>
+            <a href="https://www.facebook.com/lhima.dz" target="_blank" rel="noopener noreferrer" class="footer-social">Facebook</a>
+        </div>
+        <p class="footer-copy">© 2026 Hamouche Food Industrie — Tous droits réservés</p>
+    </footer>
+
+    <a href="https://wa.me/213770902124?text=Bonjour%2C%20je%20souhaite%20commander%20L'HIMA" target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Contacter sur WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        // Floating emojis
+        const emojis = ["🔥", "💥", "⚡", "🤤", "💯", "🚀", "🎉", "✨"];
+        const container = document.getElementById('floating-emojis');
+        emojis.forEach((emoji, i) => {
+            const span = document.createElement('span');
+            span.className = 'floating-emoji';
+            span.textContent = emoji;
+            span.style.top = (10 + (i * 11) % 70) + '%';
+            span.style.left = (5 + (i * 13) % 90) + '%';
+            span.style.animationDelay = (i * 0.3) + 's';
+            span.style.animationDuration = (3 + (i % 3) * 0.5) + 's';
+            container.appendChild(span);
+        });
+
+        // Ticker — build exactly 2 copies of all items for seamless loop
+        const tickerItems = [
+            "🔥 L'HIMA c'est LA tendance",
+            "💥 Tout le monde en parle",
+            "🤤 Le hot dog qui rend accro",
+            "⚡ 100% Halal — 100% Goût",
+            "🛒 Disponible en supérette",
+            "🇩🇿 Fabriqué en Algérie",
+            "🔥 #LHIMA #HalalVibes",
+            "💯 Tu n'as jamais goûté ça",
+            "🚀 La charcuterie qui buzze",
+            "🎯 Demande-la dans ta supérette",
+        ];
+
+        const tickerTrack = document.getElementById('ticker-track');
+        [0, 1].forEach(() => {
+            tickerItems.forEach(item => {
+                const span = document.createElement('span');
+                span.className = 'ticker-item';
+                span.textContent = item;
+                tickerTrack.appendChild(span);
+            });
+        });
+
+        // Animated sections on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animated-section').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
